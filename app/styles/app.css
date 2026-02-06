@@ -41,7 +41,7 @@
     --main-border: 29,36,43;
 }
 
-@media (prefers-color-scheme: dark) {
+/* @media (prefers-color-scheme: dark) {
     :root:not(.light) {
         --black: 94.119% 0.02565 290.665;
         --bg: 20,26,33;
@@ -50,7 +50,7 @@
         --accent: 109, 159, 218;
         --main-border: 29,36,43;
     }
-}
+} */
 
 html,
 body {

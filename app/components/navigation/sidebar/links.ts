@@ -1,24 +1,4 @@
-import React from "react";
-
-type SVGComponent = React.FC<React.SVGProps<SVGSVGElement>>;
-
-const icons = import.meta.glob<SVGComponent>(
-    "../../../assets/icons/*.svg",
-    {
-        query: "?react",
-        eager: true,
-        import: "default",
-    }
-);
-
-const getIcon = (name: string): SVGComponent => {
-    const path = `../../../assets/icons/${name}.svg`;
-    const icon = icons[path];
-    if (!icon) {
-        return () => null;
-    }
-    return icon;
-};
+import { getIcon } from "~/utils/icons-helper";
 
 export const MENU_ITEMS = [
     {

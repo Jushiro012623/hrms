@@ -2000,6 +2000,15 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@heroui/use-theme@npm:^2.1.10":
+  version: 2.1.10
+  resolution: "@heroui/use-theme@npm:2.1.10"
+  peerDependencies:
+    react: ">=18 || >=19.0.0-rc.0"
+  checksum: 10c0/e0da456f7dbdf7916763b52d57c4cb88cb88543794ce4fb279e99ab19bc555bbd0917caf0fc08fda14a1f0ee458abe313dc61a7ea21f2b2551c8421a9424de39
+  languageName: node
+  linkType: hard
+
 "@heroui/use-viewport-size@npm:2.0.1":
   version: 2.0.1
   resolution: "@heroui/use-viewport-size@npm:2.0.1"
@@ -5736,6 +5745,7 @@ __metadata:
   resolution: "hrmf@workspace:."
   dependencies:
     "@heroui/react": "npm:^2.8.8"
+    "@heroui/use-theme": "npm:^2.1.10"
     "@react-router/dev": "npm:7.12.0"
     "@react-router/node": "npm:7.12.0"
     "@react-router/serve": "npm:7.12.0"

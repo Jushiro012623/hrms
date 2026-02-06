@@ -29,7 +29,7 @@ const ToggleButton = ({
             className={clsx(
                 "absolute top-4 right-0 translate-x-1/2",
                 "border border-main-border rounded-full bg-bg shadow-sm hover:opacity-100!",
-                "transition-transform z-50 min-w-7! w-7! h-7! ",
+                "transition-transform z-999 min-w-7! w-7! h-7! ",
                 !isWideSidebar && "rotate-180",
                 "flex-center cursor-pointer",
             )}>
@@ -152,7 +152,7 @@ const MenuSection = ({
                                 {/* Restored Styling: Using width/opacity transition instead of hidden */}
                                 <span
                                     className={clsx(
-                                        "text-sm whitespace-nowrap overflow-hidden transition-default",
+                                        "text-sm whitespace-nowrap overflow-hidden transition-[max-width,opacity,margin] duration-300 ease-in-out",
                                         isWideSidebar
                                             ? "ml-4 w-auto opacity-100"
                                             : "ml-0 w-0 opacity-0",
@@ -180,7 +180,8 @@ const SidebarFooter = ({
                 src={"/images/kimyoojung.webp"}
                 className={clsx(
                     "w-11 h-11 not-first:justify-start",
-                    "border-3 border-main-border shrink-0",
+                    "border-2 border-main-border shrink-0",
+                    "ring-1 ring-primary",
                 )}
             />
             <div
@@ -204,10 +205,10 @@ const SidebarView = (props: SidebarHooks) => {
         <aside
             aria-label="Sidebar Navigation"
             className={clsx(
-                "relative flex flex-col border-e border-main-border shrink-0 transition-all duration-500",
+                "relative flex flex-col border-e border-main-border shrink-0 transition-[width] duration-500",
                 // Fix height to 100% and enable vertical scrolling
                 "h-screen ",
-                props.isWideSidebar ? "w-xs" : "w-[4.80rem]",
+                props.isWideSidebar ? "lg:w-xs w-60" : "w-[4.80rem]",
             )}>
             <div className="w-full flex flex-col h-full">
                 <ToggleButton {...props} />
