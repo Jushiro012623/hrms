@@ -19,29 +19,18 @@ export const ThemeSwitch: FC<ThemeSwitchProps> = ({
 }) => {
     const [isMounted, setIsMounted] = useState(false);
 
-    const {
-        Component,
-        slots,
-        isSelected,
-        getBaseProps,
-        getInputProps,
-        getWrapperProps,
-    } = useSwitch({
+    const { Component, isSelected, getBaseProps, getInputProps } = useSwitch({
         isSelected: theme === "light",
-        // onChange: () => setTheme(theme === "light" ? "dark" : "light"),
     });
 
     useEffect(() => {
         setIsMounted(true);
-    }, [isMounted]);
+    }, []); // Fixed: empty dependency array to prevent loop
 
     if (!isMounted) return <div className="w-6 h-6" />;
 
     return (
         <Component
-            aria-label={
-                isSelected ? "Switch to dark mode" : "Switch to light mode"
-            }
             {...getBaseProps({
                 className: clsx(
                     "px-px transition-opacity hover:opacity-80 cursor-pointer",
@@ -52,13 +41,32 @@ export const ThemeSwitch: FC<ThemeSwitchProps> = ({
             <VisuallyHidden>
                 <input {...getInputProps()} />
             </VisuallyHidden>
-            <div>
+
+            {/* THIS WRAPPER IS THE KEY */}
+            <div className="relative w-6 h-6 overflow-hidden">
                 <Icon
-                        svg={getIcon(`${isSelected ? 'moon' : "sun"}`)}
-                        size={24}
-                        className="text-primary"
-                    />
-                
+                    svg={getIcon("moon")}
+                    size={24}
+                    className={clsx(
+                        "text-accent absolute left-1/2 -translate-x-1/2 transition-all duration-500 ease-in-out",
+                        // If selected (light), move moon UP and hide. If not (dark), center it.
+                        isSelected
+                            ? "top-0 -translate-y-full opacity-0"
+                            : "top-1/2 -translate-y-1/2 opacity-100",
+                    )}
+                />
+
+                <Icon
+                    svg={getIcon("sun")}
+                    size={24}
+                    className={clsx(
+                        "text-accent absolute left-1/2 -translate-x-1/2 transition-all duration-500 ease-in-out",
+                        // If selected (light), center sun. If not (dark), move sun DOWN and hide.
+                        isSelected
+                            ? "top-1/2 -translate-y-1/2 opacity-100"
+                            : "top-full translate-y-0 opacity-0",
+                    )}
+                />
             </div>
         </Component>
     );

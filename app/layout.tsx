@@ -4,7 +4,7 @@ import { Navbar } from "./components/navigation/topbar";
 
 const Layout = () => {
     return (
-        <main className="flex min-h-screen">
+        <main className="flex h-screen overflow-hidden">
             <Sidebar />
             <div className="flex-1 overflow-y-auto">
                 <Navbar />

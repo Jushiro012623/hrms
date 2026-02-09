@@ -15,6 +15,7 @@ import { IoIosArrowForward } from "react-icons/io";
 import { useHeightTransition } from "~/hooks/use-height-transition";
 import Icon from "~/components/svg";
 import type { MenuItems, SidebarHooks } from "./types";
+import { getIcon } from "~/utils/icons-helper";
 
 const ToggleButton = ({
     isWideSidebar,
@@ -40,8 +41,12 @@ const ToggleButton = ({
 
 const SidebarHeader = () => {
     return (
-        <header className={clsx("flex-items h-20 px-4 py-4")}>
-            <Image src={config.app.logoUrl} alt="Logo" className="h-11 w-11" />
+        <header className={clsx("flex-items h-20 px-4 ")}>
+            <Icon
+                svg={getIcon("logo")}
+                size={100}
+                className={"dark:text-white"}
+            />
         </header>
     );
 };
@@ -129,17 +134,17 @@ const MenuSection = ({
                             isDisabled={isWideSidebar}
                             key={item.id}
                             placement="right"
-                            className="text-xs bg-primary text-white"
+                            className="text-xs bg-accent text-white"
                             content={item.label}>
                             <Button
                                 fullWidth
                                 variant="light"
                                 radius="sm"
                                 className={clsx(
-                                    "gap-0 justify-start transition-default text-primary min-w-0 ",
+                                    "gap-0 justify-start transition-default text-accent min-w-0 ",
                                     item.active
-                                        ? "bg-secondary/40 font-bold hover:bg-secondary/40!"
-                                        : "hover:bg-secondary/20!",
+                                        ? "bg-accent/30 font-bold hover:bg-accent/30!"
+                                        : "hover:bg-accent/20!",
                                     "@max-[52px]:justify-center!",
                                 )}>
                                 <div
@@ -157,7 +162,7 @@ const MenuSection = ({
                                             ? "ml-4 w-auto opacity-100"
                                             : "ml-0 w-0 opacity-0",
                                         item.active
-                                            ? "text-primary "
+                                            ? "text-accent "
                                             : "text-black ",
                                     )}>
                                     {item.label}
@@ -181,7 +186,7 @@ const SidebarFooter = ({
                 className={clsx(
                     "w-11 h-11 not-first:justify-start",
                     "border-2 border-main-border shrink-0",
-                    "ring-1 ring-primary",
+                    "ring-1 ring-accent",
                 )}
             />
             <div
@@ -205,7 +210,7 @@ const SidebarView = (props: SidebarHooks) => {
         <aside
             aria-label="Sidebar Navigation"
             className={clsx(
-                "relative flex flex-col border-e border-main-border shrink-0 transition-[width] duration-500",
+                " relative flex flex-col border-e border-main-border shrink-0 transition-[width] duration-500",
                 // Fix height to 100% and enable vertical scrolling
                 "h-screen ",
                 props.isWideSidebar ? "lg:w-xs w-60" : "w-[4.80rem]",

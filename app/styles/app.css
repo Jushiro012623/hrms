@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 @import "tailwindcss";
 @plugin '../hero.ts';
 @import "./scrollbar.css";
@@ -9,6 +10,8 @@
     --font-sans:
         "Inter", ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji",
         "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";
+
+    --font-figtree: "Figtree", ui-sans-serif, system-ui, sans-serif;
 
     --color-white: oklch(94.119% 0.02565 290.665);
     /* Corrected: Function goes OUTSIDE the var() */
@@ -25,9 +28,9 @@
     --black: 21% 0.006 285.885;
 
     /* RGB values (comma-separated for standard rgb() use) */
-    --primary: 90, 128, 174;
-    --secondary: 150, 180, 217;
-    --accent: 109, 159, 218;
+    --primary: 15, 40, 84;
+    --secondary: 28, 77, 141;
+    --accent: 74, 137, 196;
     --bg: 251, 251, 254;
     --main-border: 229, 231, 235;
 }
@@ -35,19 +38,19 @@
 .dark {
     --black: 94.119% 0.02565 290.665;
     --bg: 20,26,33;
-    --primary: 141, 179, 205;
-    --secondary: 108, 132, 191;
-    --accent: 109, 159, 218;
-    --main-border: 29,36,43;
+    --primary: 173, 198, 240;
+    --secondary: 114, 163, 227;
+    --accent: 97, 142, 184;
+    --main-border: 29, 36, 43;
 }
 
 /* @media (prefers-color-scheme: dark) {
     :root:not(.light) {
         --black: 94.119% 0.02565 290.665;
         --bg: 20,26,33;
-        --primary: 141, 179, 205;
-        --secondary: 108, 132, 191;
-        --accent: 109, 159, 218;
+        --primary: 173, 198, 240;
+        --secondary: 114, 163, 227;
+        --accent: 97, 142, 184;
         --main-border: 29,36,43;
     }
 } */
@@ -58,11 +61,6 @@ body {
     @apply bg-bg text-black;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-}
-
-/* ... rest of your components ... */
-main {
-    @apply min-h-screen;
 }
 
 @layer components {

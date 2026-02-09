@@ -6,7 +6,6 @@ import {
     Kbd,
     Spacer,
 } from "@heroui/react";
-import { useLocation, useNavigate } from "react-router";
 
 import { useTheme } from "@heroui/use-theme";
 import { NavButton } from "./data";
@@ -14,6 +13,8 @@ import Icon from "~/components/svg";
 import { getIcon } from "~/utils/icons-helper";
 import { ThemeSwitch } from "~/components/theme-switch";
 import clsx from "clsx";
+import { useEffect } from "react";
+
 const Navbar = () => {
     const { theme, setTheme } = useTheme();
 
@@ -27,6 +28,10 @@ const Navbar = () => {
         }
     };
 
+    useEffect(() => {
+        return () => {};
+    }, []);
+
     return (
         <nav className="h-20 w-full sticky top-0 z-50 border-b border-main-border px-10 backdrop-blur-md">
             <div className="flex-1 h-full flex justify-between">
@@ -35,7 +40,7 @@ const Navbar = () => {
                         <BreadcrumbItem>
                             <Icon
                                 svg={getIcon("home")}
-                                className="text-primary"
+                                className="text-accent"
                                 size={20}
                             />
                         </BreadcrumbItem>
@@ -45,21 +50,23 @@ const Navbar = () => {
                     </Breadcrumbs>
                 </div>
                 <div className="flex items-center gap-2 h-10 my-auto ">
-                    <div className="h-full flex-center w-auto px-2! bg-secondary/20 rounded-md">
+                    <Button
+                        isIconOnly
+                        className="h-full flex-center w-auto px-2! bg-accent/20 rounded-md text-accent/40">
                         <Icon
                             svg={getIcon("magnifying")}
-                            className="text-primary fill-none"
+                            className="text-accent fill-none"
                             size={20}
                         />
                         <Spacer x={2} />
                         <Kbd
                             keys={["command"]}
                             classNames={{
-                                base: "rounded-sm h-6 shadow-none border border-main-border",
+                                base: "rounded-sm h-6 shadow-none border border-main-border bg-bg",
                             }}>
                             K
                         </Kbd>
-                    </div>
+                    </Button>
                     {NavButton.map(({ id, icon: svg }) => {
                         return (
                             <Button
@@ -69,17 +76,17 @@ const Navbar = () => {
                                 radius="full"
                                 size="sm"
                                 variant="light"
-                                className="h-full w-10 aspect-square! p-0 hover:bg-secondary/20!">
+                                className="h-full w-10 aspect-square! p-0 hover:bg-accent/20!">
                                 {id === "themeToggle" ? (
                                     <ThemeSwitch
                                         theme={theme}
-                                        className="text-primary"
+                                        className="text-accent"
                                     />
                                 ) : (
                                     <Icon
                                         svg={svg}
                                         size={24}
-                                        className="text-primary"
+                                        className="text-accent"
                                     />
                                 )}
                             </Button>
@@ -92,7 +99,7 @@ const Navbar = () => {
                             "border-2 border-main-border shrink-0",
                             "cursor-pointer transition-[transform, color] duration-300 ease-in-out",
                             "active:scale-90 hover:scale-105  ",
-                            "ring-1 ring-primary",
+                            "ring-1 ring-accent",
                         )}
                     />
                 </div>
